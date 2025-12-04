@@ -1,0 +1,51 @@
+# Configuration of semantic-translator
+nameOverride: ""
+fullnameOverride: ""
+
+# Replicas configuration (https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
+replicaCount: 1
+
+# Image configuration (https://kubernetes.io/docs/concepts/containers/images/)
+image:
+  repository: registry.gitlab.aeros-project.eu/aeros-public/common-deployments/data-fabric/semantic_translator
+  pullPolicy: Always
+  tag: "2.0.8"
+imagePullSecrets: 
+  - name: aeros-common-deployments
+
+# Service configuration (https://kubernetes.io/docs/concepts/services-networking/service/)
+service:
+  type: NodePort
+  port: 8080
+  targetPort: 8080
+  containerPort: 8080
+  protocol: TCP
+
+# Environment variables
+envVars:
+  - name: SEMTRANS_CHANNEL_TYPES.0
+    value: "KK"
+  - name: SEMTRANS_KAFKA_HOST
+    value: "host.docker.internal"
+  - name: SEMTRANS_KAFKA_PORT
+    value: "9092"
+  - name: SEMTRANS_MQTT_SRC_HOST
+    value: "host.docker.internal"
+  - name: SEMTRANS_MQTT_SRC_PORT
+    value: "1883"
+  - name: SEMTRANS_MQTT_TRG_HOST
+    value: "host.docker.internal"
+  - name: SEMTRANS_MQTT_TRG_PORT
+    value: "1883"
+  - name: SEMTRANS_MQTT_MSG_SIZE # expressed in KB
+    value: "256"
+  - name: SEMTRANS_REST_HOST
+    value: "0.0.0.0"
+  - name: SEMTRANS_REST_PORT
+    value: "8080"
+
+# Remaining configurable options (left empty so far)
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

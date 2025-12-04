@@ -1,0 +1,15 @@
+﻿.idea/
+.bloop/
+.bsp/
+.vscode/
+.metals/
+# data/
+target/
+project/metals.sbt
+project/project/
+project/target/
+ipsm-*.log
+semantic-translation-*.tgz
+semtrans*.log
+semtrans.sqlite
+semantic-translator-?.?.?.tgz

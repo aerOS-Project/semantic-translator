@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 2.0.8
+description: A Helm chart for Kubernetes
+name: semantic-translator
+type: application
+version: 2.0.8

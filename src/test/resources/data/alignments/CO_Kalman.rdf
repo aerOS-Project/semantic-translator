@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE RDF
+    [
+        <!ENTITY sripas "http://www.inter-iot.eu/sripas#">
+        <!ENTITY var "http://www.inter-iot.eu/sripas#node_">
+        <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
+        <!ENTITY iiot "http://inter-iot.eu/GOIoTP#">
+        <!ENTITY time "http://www.w3.org/2006/time#">
+        <!ENTITY demo "http://example.com/MovingTarget/">
+    ]
+>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:time="http://www.w3.org/2006/time#"
+    xmlns:sripas="http://www.inter-iot.eu/sripas#"
+    xmlns:iiot="http://inter-iot.eu/GOIoTP#"
+    xmlns:var="http://www.inter-iot.eu/sripas#node_"
+    xmlns:align="http://knowledgeweb.semanticweb.org/heterogeneity/alignment#"
+    xmlns:dcelem="http://purl.org/dc/elements/1.1/"
+    xmlns:exmo="http://exmo.inrialpes.fr/align/ext/1.0/#"
+    xmlns:demo="http://example.com/MovingTarget/"
+    xmlns:exmp="http://example.com/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns="http://www.inter-iot.eu/sripas#"
+>
+    <align:Alignment>
+
+        <dcelem:title>Vehicle_Kalman_align</dcelem:title>
+        <exmo:version>1.0.0</exmo:version>
+        <dcelem:creator>SRIPAS</dcelem:creator>
+        <dcelem:description>Alignment between Vehicle ontology and Kalman engine ontology</dcelem:description>
+        <sripas:cellFormat>
+            <iiot:DataFormat rdf:about="http://inter-iot.eu/sripas#turtle" />
+        </sripas:cellFormat>
+
+
+        <align:xml>yes</align:xml>
+        <align:level>2IPSM</align:level>
+        <align:type>**</align:type>
+        <align:method>manual</align:method>
+        <dcelem:date>2024-12-12</dcelem:date>
+
+        <align:onto1>
+            <align:Ontology rdf:about="http://example.com/Vehicle">
+                <align:formalism>
+                    <align:Formalism align:name="OWL2.0" align:uri="http://www.w3.org/2002/07/owl#" />
+                </align:formalism>
+            </align:Ontology>
+        </align:onto1>
+        <align:onto2>
+            <align:Ontology rdf:about="http://example.com/MovingTarget#">
+                <align:formalism>
+                    <align:Formalism align:name="OWL2.0" align:uri="http://www.w3.org/2002/07/owl#" />
+                </align:formalism>
+            </align:Ontology>
+        </align:onto2>
+
+        <sripas:steps rdf:parseType="Collection">
+            <sripas:step sripas:order="0" sripas:cell="http://www.inter-iot.eu/sripas#cell0"/>
+        </sripas:steps>
+
+        <align:map>
+            <align:Cell rdf:about="http://www.inter-iot.eu/sripas#cell0">
+                <align:entity1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">
+                    var:CTX a exmp:Vehicle ;
+                        exmp:category var:del01;
+                        exmp:vehicleType var:del02;
+                        exmp:name var:del03;
+                        exmp:vehiclePlateIdentifier var:del04;
+                        exmp:move var:del05;
+                        exmp:owner var:del06;
+                        exmp:areaServed var:del07;
+                        exmp:serviceStatus var:del08;
+                        exmp:cargoWeight var:del09;
+                        exmp:distanceCollision var:del10;
+                        exmp:heading var:heading;
+                        exmp:signalQuality var:del11;
+                        exmp:latitude var:latitude;
+                        exmp:longitude var:longitude;
+                        exmp:speed var:speed;
+                        exmp:date var:del12;
+                        exmp:utc_time var:utc_time;
+                        exmp:altitude var:del13 .
+                </align:entity1>
+                <align:entity2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">
+                    var:target_id a exmp:MovingTarget ;
+                        exmp:latitude var:latitude;
+                        exmp:longitude var:longitude;
+                        exmp:course var:heading;
+                        exmp:speed var:speed_in_mps;
+                        exmp:timestamp var:utc_time.
+                </align:entity2>
+                <align:relation>=</align:relation>
+                <sripas:transformation rdf:parseType="Literal">
+                    <!-- transforming data ID -->
+                    <function about="str">
+                        <param order="1" about="&var;CTX"/>
+                        <return about="&var;CTX_as_str"/>
+                    </function>
+                    <function about="concat">
+                        <param order="1" about="&var;CTX_as_str"/>
+                        <param order="1" val="_as_MovingTarget"/>
+                        <return about="&var;newid_as_str"/>
+                    </function>
+                    <function about="iri">
+                        <param order="1" about="&var;newid_as_str"/>
+                        <return about="&var;target_id"/>
+                    </function>
+                    <!-- extracting raw speed in knots -->
+                    <function about="replace">
+                        <param order="1" about="&var;speed"/>
+                        <param order="2" val="^([^ ]+)[ ]+knots"/>
+                        <param order="3" val="$1"/>
+                        <return about="&var;speed_r"/>
+                    </function>
+                    <!-- expressing it in m/s -->
+                    <function about="*">
+                        <param order="1" about="&var;speed_r"/>
+                        <param order="2" val="0.5144"/>
+                        <return about="&var;speed_mper_s"/>
+                    </function>
+                    <!-- and fnally representing as a string with “m/s” as unit -->
+                    <function about="str">
+                        <param order="1" about="&var;speed_mper_s"/>
+                        <return about="&var;speed_as_str"/>
+                    </function>
+                    <function about="concat">
+                        <param order="1" about="&var;speed_as_str"/>
+                        <param order="2" val=" m/s"/>
+                        <return about="&var;speed_in_mps"/>
+                    </function>
+                </sripas:transformation>
+                <!-- typings defining types for variables used for constructing entity2 -->
+                <sripas:typings rdf:parseType="Literal">
+                    <sripas:typing about="&var;speed_r" datatype="&xsd;float"/>
+                    <sripas:typing about="&var;speed_in_mps" datatype="&xsd;string"/>
+                </sripas:typings>
+            </align:Cell>
+        </align:map>
+    </align:Alignment>
+</rdf:RDF>

@@ -1,0 +1,102 @@
+[
+  {
+    "@id": "urn:ngsi-ld:vehicle:5g-car:1",
+    "@type": [
+      "http://example.com/Vehicle"
+    ],
+    "http://example.com/altitude": [
+      {
+        "@value": "8496 meters"
+      }
+    ],
+    "http://example.com/areaServed": [
+      {
+        "@value": "NCSRD-IIT"
+      }
+    ],
+    "http://example.com/cargoWeight": [
+      {
+        "@value": "0.5"
+      }
+    ],
+    "http://example.com/category": [
+      {
+        "@value": "Tracked"
+      },
+      {
+        "@value": "specialUsage"
+      }
+    ],
+    "http://example.com/date": [
+      {
+        "@value": "21022021"
+      }
+    ],
+    "http://example.com/distanceCollision": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#float",
+        "@value": "55.8884138293"
+      }
+    ],
+    "http://example.com/heading": [
+      {
+        "@value": "243 degrees"
+      }
+    ],
+    "http://example.com/latitude": [
+      {
+        "@value": "25.7727S"
+      }
+    ],
+    "http://example.com/longitude": [
+      {
+        "@value": "47.9626E"
+      }
+    ],
+    "http://example.com/move": [
+      {
+        "@value": "true"
+      }
+    ],
+    "http://example.com/name": [
+      {
+        "@value": "pi"
+      }
+    ],
+    "http://example.com/owner": [
+      {
+        "@id": "urn:ngsi-ld:Organization:NCSRD"
+      }
+    ],
+    "http://example.com/serviceStatus": [
+      {
+        "@value": "parked"
+      }
+    ],
+    "http://example.com/signalQuality": [
+      {
+        "@value": "14 dbm"
+      }
+    ],
+    "http://example.com/speed": [
+      {
+        "@value": "48 knots"
+      }
+    ],
+    "http://example.com/utc_time": [
+      {
+        "@value": "164835.888"
+      }
+    ],
+    "http://example.com/vehiclePlateIdentifier": [
+      {
+        "@value": "ncsrd"
+      }
+    ],
+    "http://example.com/vehicleType": [
+      {
+        "@value": "car"
+      }
+    ]
+  }
+]
